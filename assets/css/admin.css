@@ -1,0 +1,636 @@
+/*
+ * Beacon admin styles. Built on WordPress admin defaults: cards, tables and
+ * notices look like the rest of wp-admin and follow the admin colour scheme.
+ */
+
+.beacon-home-grid {
+	display: grid;
+	grid-template-columns: minmax(220px, 1fr) minmax(280px, 2fr);
+	gap: 16px;
+	margin: 16px 0 24px;
+}
+
+@media (max-width: 782px) {
+	.beacon-home-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+.beacon-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	padding: 16px 20px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.beacon-card h2 {
+	margin-top: 0;
+}
+
+.beacon-score {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.beacon-score-label {
+	flex-basis: 100%;
+	color: #50575e;
+	font-size: 13px;
+}
+
+.beacon-score-value {
+	font-size: 44px;
+	font-weight: 600;
+	line-height: 1.1;
+	color: #1d2327;
+}
+
+.beacon-score-max {
+	font-size: 16px;
+	color: #50575e;
+}
+
+.beacon-grade {
+	display: inline-block;
+	min-width: 28px;
+	padding: 2px 8px;
+	border-radius: 4px;
+	background: #f0f0f1;
+	border: 1px solid #c3c4c7;
+	font-size: 16px;
+	font-weight: 600;
+	text-align: center;
+}
+
+.beacon-widget .beacon-score-value {
+	font-size: 32px;
+}
+
+.beacon-next {
+	margin-left: 1.4em;
+}
+
+.beacon-next li {
+	margin-bottom: 10px;
+}
+
+.beacon-groups,
+.beacon-checks {
+	margin-bottom: 24px;
+}
+
+.beacon-tag {
+	display: inline-block;
+	padding: 0 6px;
+	border-radius: 2px;
+	background: #fcf9e8;
+	border: 1px solid #dba617;
+	font-size: 11px;
+	line-height: 18px;
+}
+
+.beacon-empty {
+	background: #fff;
+	border: 1px dashed #c3c4c7;
+	border-radius: 4px;
+	padding: 12px 16px;
+	margin: 16px 0;
+}
+
+.beacon-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin-top: 16px;
+}
+
+.beacon-toolbar form {
+	margin: 0;
+}
+
+.beacon-toolbar .description {
+	margin: 0 0 0 8px;
+}
+
+.column-beacon_score {
+	width: 9em;
+}
+
+.beacon-column-score {
+	font-weight: 600;
+}
+
+.beacon-column-meta {
+	display: block;
+	color: #50575e;
+}
+
+/* Editor panel: before/after ledger and live-check receipt. */
+
+.beacon-panel .components-card,
+.beacon-metabox-root .components-card {
+	margin-bottom: 12px;
+}
+
+.beacon-panel .components-card__header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+}
+
+.beacon-status {
+	font-size: 11px;
+	line-height: 18px;
+	padding: 0 6px;
+	border-radius: 2px;
+	background: #f0f0f1;
+	border: 1px solid #c3c4c7;
+	white-space: nowrap;
+}
+
+/* Every status label stays this one neutral style: the word carries the
+   state. Applied adds a check icon; a failure's reason gets .beacon-error-line. */
+.beacon-status .dashicons {
+	width: 14px;
+	height: 14px;
+	font-size: 14px;
+	line-height: 18px;
+	vertical-align: top;
+}
+
+/* A failed change's reason: the WP admin error colour as text, never a filled box. */
+.beacon-error-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 6px;
+	margin: 8px 0;
+	color: #d63638;
+}
+
+.beacon-error-line .dashicons {
+	flex: none;
+}
+
+.beacon-ledger {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.beacon-ledger-label {
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	color: #50575e;
+	margin-bottom: 4px;
+}
+
+.beacon-value {
+	margin: 0;
+	padding: 6px 8px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 2px;
+	font-size: 12px;
+	line-height: 1.5;
+	white-space: pre-wrap;
+	word-break: break-word;
+	max-height: 220px;
+	overflow: auto;
+}
+
+pre.beacon-value {
+	font-family: Menlo, Consolas, monospace;
+	font-size: 11px;
+}
+
+.beacon-value.is-empty {
+	color: #787c82;
+	font-style: italic;
+}
+
+.beacon-ledger-col:last-child .beacon-value {
+	background: #fff;
+	border-color: #8c8f94;
+}
+
+.beacon-reason {
+	margin: 8px 0 4px;
+}
+
+.beacon-muted {
+	color: #50575e;
+}
+
+.beacon-live-check {
+	margin-top: 8px;
+	padding: 6px 8px;
+	border-left: 3px solid #00a32a;
+	background: #f6f7f7;
+	font-size: 12px;
+}
+
+.beacon-result {
+	margin-top: 4px;
+	font-weight: 600;
+}
+
+.beacon-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.beacon-pipeline {
+	color: #50575e;
+	margin-top: 0;
+}
+
+.beacon-thumb {
+	display: block;
+	max-width: 100%;
+	max-height: 120px;
+	margin-bottom: 8px;
+}
+
+.beacon-checks-list li {
+	margin-bottom: 8px;
+}
+
+.beacon-engines h3 {
+	font-size: 13px;
+	margin: 12px 0 4px;
+}
+
+.beacon-panel .beacon-score-value {
+	font-size: 32px;
+}
+
+.beacon-redraft {
+	margin-top: 8px;
+}
+
+.beacon-notice-link {
+	display: inline-block;
+	margin-left: 4px;
+}
+
+/* Reading aids inherit native admin colour, typography and focus treatment. */
+.beacon-ledger-col,
+.beacon-comparison,
+.beacon-draft-editor {
+	min-width: 0;
+}
+
+.beacon-readable > :first-child {
+	margin-top: 0;
+}
+
+.beacon-readable > :last-child {
+	margin-bottom: 0;
+}
+
+.beacon-readable h4,
+.beacon-schema-fields dt {
+	font-size: inherit;
+	font-weight: 600;
+}
+
+.beacon-schema-fields dd {
+	margin: 2px 0 10px 12px;
+}
+
+.beacon-faq-edit + .beacon-faq-edit,
+.beacon-source-edit {
+	margin-top: 16px;
+}
+
+.beacon-source-edit summary {
+	cursor: pointer;
+	margin-bottom: 8px;
+}
+
+.beacon-draft-editor textarea {
+	width: 100%;
+	max-width: 100%;
+}
+
+@media (max-width: 782px) {
+	.beacon-ledger {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.beacon-draft-editor textarea {
+		font-size: 16px;
+	}
+}
+
+/*
+ * Apply sheet (ApplyContract board). The plugin cannot read Beacon's app
+ * tokens, so the sheet names its colours once here: teal focus matches
+ * Beacon's --public-focus-color and the after box uses its assurance wash.
+ * Before is grey, after is green wash; Apply is the only filled button.
+ */
+.beacon-sheet-backdrop {
+	--beacon-sheet-after-wash: #edf6f2;
+	--beacon-sheet-after-edge: #147e56;
+	--beacon-sheet-before-wash: #f0f0f1;
+	--beacon-sheet-edge: #c3c4c7;
+	--beacon-sheet-ink-2: #50575e;
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(0, 0, 0, 0.35);
+	animation: beacon-sheet-fade 280ms ease-out;
+}
+
+.beacon-sheet {
+	background: #fff;
+	border: 1px solid var(--beacon-sheet-edge);
+	border-radius: 16px;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+	width: min(640px, calc(100vw - 32px));
+	max-height: calc(100vh - 64px);
+	overflow-y: auto;
+	padding: 20px 24px;
+	box-sizing: border-box;
+	animation: beacon-sheet-in 280ms ease-out;
+}
+
+.beacon-sheet-title {
+	margin: 0 0 12px;
+	font-size: 16px;
+}
+
+.beacon-sheet-fields,
+.beacon-sheet-list {
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+.beacon-sheet-list li {
+	margin: 0 0 6px;
+}
+
+.beacon-sheet-list.beacon-never-changes,
+.beacon-settings .beacon-never-changes {
+	list-style: disc;
+	padding-left: 20px;
+}
+
+.beacon-sheet-field {
+	border-top: 1px solid var(--beacon-sheet-edge);
+	padding: 12px 0;
+}
+
+.beacon-sheet-label {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.beacon-sheet-label .beacon-muted,
+.beacon-sheet-tag,
+.beacon-sheet-held {
+	color: var(--beacon-sheet-ink-2);
+}
+
+.beacon-sheet-compare {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 8px;
+}
+
+.beacon-sheet-before,
+.beacon-sheet-after {
+	border-radius: 10px;
+	padding: 8px 10px;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.beacon-sheet-before {
+	background: var(--beacon-sheet-before-wash);
+}
+
+.beacon-sheet-after {
+	background: var(--beacon-sheet-after-wash);
+	border: 1px solid var(--beacon-sheet-after-edge);
+}
+
+.beacon-sheet-tag {
+	display: block;
+	font-size: 12px;
+	margin-bottom: 4px;
+}
+
+.beacon-sheet-held {
+	margin: 0;
+}
+
+.beacon-sheet-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.beacon-sheet input:focus-visible,
+.beacon-sheet button:focus-visible,
+.beacon-state button:focus-visible,
+.beacon-review-all:focus-visible {
+	outline: 2px solid #087e79;
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+.beacon-state {
+	border: 1px solid #c3c4c7;
+	border-radius: 10px;
+	padding: 10px 12px;
+	margin: 0 0 12px;
+}
+
+.beacon-state p {
+	margin: 4px 0 8px;
+}
+
+.beacon-state-success {
+	background: #edf6f2;
+	border-color: #147e56;
+}
+
+.beacon-state-warning {
+	background: #fcf9e8;
+	border-color: #dba617;
+}
+
+.beacon-state-error {
+	background: #fcf0f1;
+	border-color: #d63638;
+}
+
+@keyframes beacon-sheet-in {
+	from {
+		transform: translateY(16px);
+		opacity: 0;
+	}
+
+	to {
+		transform: none;
+		opacity: 1;
+	}
+}
+
+@keyframes beacon-sheet-fade {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+/* Cancel and Escape: out in 200ms (panel.js CLOSE_MS) before the sheet unmounts. */
+.beacon-sheet-backdrop.is-closing {
+	animation: beacon-sheet-fade-out 200ms ease-in forwards;
+}
+
+.beacon-sheet-backdrop.is-closing .beacon-sheet {
+	animation: beacon-sheet-out 200ms ease-in forwards;
+}
+
+@keyframes beacon-sheet-fade-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes beacon-sheet-out {
+	to {
+		transform: translateY(16px);
+		opacity: 0;
+	}
+}
+
+/* Phones: the sheet rises from the bottom, before and after stack, buttons are full width at 48px. */
+@media (max-width: 600px) {
+	.beacon-sheet-backdrop {
+		align-items: flex-end;
+	}
+
+	.beacon-sheet {
+		width: 100vw;
+		max-height: calc(100vh - 24px);
+		border-radius: 16px 16px 0 0;
+		padding: 16px;
+		animation-name: beacon-sheet-rise;
+	}
+
+	.beacon-sheet-compare {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.beacon-sheet-actions {
+		flex-direction: column-reverse;
+	}
+
+	.beacon-sheet-actions button {
+		width: 100%;
+		min-height: 48px;
+		justify-content: center;
+	}
+}
+
+@keyframes beacon-sheet-rise {
+	from {
+		transform: translateY(100%);
+	}
+
+	to {
+		transform: none;
+	}
+}
+
+/* With reduced motion the sheet only fades. */
+@media (prefers-reduced-motion: reduce) {
+	.beacon-sheet,
+	.beacon-sheet-backdrop {
+		animation-name: beacon-sheet-fade;
+	}
+
+	.beacon-sheet-backdrop.is-closing .beacon-sheet {
+		animation-name: beacon-sheet-fade-out;
+	}
+}
+
+@media (forced-colors: active) {
+	.beacon-sheet input:focus-visible,
+	.beacon-sheet button:focus-visible,
+	.beacon-state button:focus-visible,
+	.beacon-review-all:focus-visible {
+		outline: 2px solid CanvasText;
+	}
+
+	.beacon-sheet-after {
+		border: 2px solid CanvasText;
+	}
+}
+.beacon-control-panel{max-width:960px;margin-top:24px;padding:20px;border-radius:16px;background:#fff}.beacon-control-skeleton{width:min(100%,960px);height:240px;margin-top:24px;border-radius:16px;background:linear-gradient(90deg,#f0f0f1 25%,#f6f7f7 37%,#f0f0f1 63%);background-size:400% 100%;animation:beacon-shimmer 1.4s ease infinite}.beacon-file-preview{max-height:360px;overflow:auto;padding:16px;background:#f6f7f7;white-space:pre-wrap}.beacon-crawler-table{margin-bottom:16px}.beacon-crawler-table th,.beacon-crawler-table td{vertical-align:middle}.beacon-crawler-vendor{display:block}.beacon-crawler-table .components-base-control__field{margin:0}
+.beacon-crawler-table .components-toggle-control__label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+.beacon-crawler-table .components-form-toggle__input {
+	min-width: 44px;
+	min-height: 44px;
+	top: 50%;
+	transform: translateY(-50%);
+}
+@keyframes beacon-shimmer{0%{background-position:100% 0}100%{background-position:0 0}}@media (prefers-reduced-motion:reduce){.beacon-control-skeleton{animation:none}}
+@media (max-width: 600px) {
+	.beacon-control-panel { padding: 12px; }
+	.beacon-crawler-table,
+	.beacon-crawler-table tbody { display: block; width: 100%; }
+	.beacon-crawler-table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	.beacon-crawler-table tbody tr {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto 48px;
+		align-items: center;
+		padding: 6px 8px;
+		gap: 0 6px;
+	}
+	.beacon-crawler-table tbody th,
+	.beacon-crawler-table tbody td { padding: 4px 0; }
+	.beacon-crawler-table tbody th { overflow-wrap: anywhere; }
+	.beacon-crawler-table tbody td[role="status"] { grid-column: 1 / -1; }
+	.beacon-crawler-table tbody td[role="status"]:empty { padding: 0; }
+	.beacon-crawler-table .components-base-control { margin-bottom: 0; }
+}
+
+/* Core button styles must yield to the current connection step. */
+.beacon-connect-steps [hidden] { display: none !important; }
